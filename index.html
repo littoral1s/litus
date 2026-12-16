@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Litus 个人功能导航，访问常用网站、管理本地文件与照片、记录笔记和使用小工具。">
+<title>Litus · 首页</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1c1c1e;font:1rem/1.55 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+a,button{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{background:white;border:1px solid #babbbf;border-radius:9px;min-height:44px;padding:8px 16px}
+button:hover,.btn:hover{background:#f3f4f5}button.primary{background:#1c1c1e;color:white;border-color:#1c1c1e}button.primary:hover{background:#39393c}
+:focus-visible{outline:3px solid #416caa;outline-offset:3px}
+svg{display:block;width:1.4em;height:1.4em;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+header{border-bottom:1px solid #d3d3d5}
+nav,.brand,.settings,.group,.row,.actions,.search,.btn,.heading{display:flex;align-items:center}
+nav{width:89%;max-width:1390px;margin:auto;height:clamp(74px,6.2vw,100px);gap:clamp(16px,2vw,32px)}
+.brand{font:650 clamp(1.65rem,2.55vw,2.6rem)/1 system-ui,sans-serif;letter-spacing:-.035em;gap:.45em}
+.brand svg{width:1.2em;height:1.2em;stroke-width:1.7}
+#crumb{border-left:1px solid #9e9ea2;padding-left:clamp(16px,2vw,32px);font-size:clamp(1.1rem,1.75vw,1.8rem);font-weight:550;line-height:1.35}
+.settings{gap:.55em;font-weight:550;font-size:clamp(1.08rem,1.7vw,1.7rem);margin-left:auto}
+.brand:hover,.settings:hover,.back:hover{color:#525862}
+main{width:87.5%;max-width:1360px;margin:auto;padding:clamp(36px,4vw,68px) 0 60px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,3.1vw,3.25rem);line-height:1.3;letter-spacing:.01em}
+h2{font-size:1.35rem}h3{font-size:1.15rem}
+.search{border:1.5px solid #96979a;border-radius:10px;padding:0 1.4em;gap:.9em;height:clamp(58px,5vw,82px);font-size:clamp(1.07rem,1.65vw,1.65rem);margin:clamp(22px,2.25vw,38px) 0 clamp(26px,2.7vw,46px)}
+.search:focus-within{outline:2px solid #333;border-color:#333}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:0;height:100%;outline:none}
+input::placeholder,textarea::placeholder{color:#77797d;opacity:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.5vw,26px)}
+.card,.box,.row,.empty{border:1.25px solid #b3b4b7;border-radius:14px;background:white}
+.card{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;padding:clamp(22px,2vw,34px) clamp(23px,2.15vw,38px);min-height:clamp(180px,14vw,232px);transition:background .15s,border-color .15s;overflow-wrap:anywhere}
+.card:hover,.row.link:hover{background:#f8f9fa;border-color:#494b4e}
+.card>svg:first-child{width:clamp(42px,4.05vw,68px);height:auto;stroke-width:1.5;margin-bottom:clamp(14px,1.2vw,20px)}
+.card .arrow{position:absolute;top:clamp(20px,1.85vw,32px);right:clamp(17px,1.6vw,30px);width:clamp(26px,2.5vw,40px);height:auto;color:#555}
+.card strong{font-size:clamp(1.45rem,2.1vw,2.15rem);line-height:1.45}
+.card small{font-size:clamp(1.07rem,1.65vw,1.68rem);color:#595a5c;margin-top:.15em}
+.compact .card small{display:none}
+.list{grid-template-columns:1fr}
+.list .card{flex-direction:row;align-items:center;justify-content:flex-start;gap:1rem;min-height:86px;padding:18px 56px 18px 22px}
+.list .card>svg:first-child{margin:0;width:32px}
+.list .card .arrow{width:26px;top:50%;transform:translateY(-50%)}
+.list .card strong{font-size:1.25rem}
+.list .card small{font-size:1rem;margin:0}
+.heading,.row{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.back,.btn{display:inline-flex;align-items:center;gap:.35em}
+.back{margin-bottom:24px;color:#555}
+.back svg{transform:rotate(180deg);width:18px}
+.btn{min-height:44px;padding:8px 16px;border:1px solid #babbbf;border-radius:9px}
+.muted,.hint{color:#5d6065;overflow-wrap:anywhere}
+.hint{margin:14px 0 26px}
+.stack{display:grid;gap:16px}
+.box,.empty{padding:clamp(20px,2vw,32px)}
+.empty{text-align:center;color:#56585c;padding-block:3rem;grid-column:1/-1}
+.row{padding:18px 22px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}
+.group,.actions{gap:10px;flex-wrap:wrap}
+.actions{justify-content:flex-end;margin-top:10px}
+.danger{color:#a12828}
+input,textarea,select{min-width:0;max-width:100%;background:white;border:1px solid #a6a8ac;padding:11px 13px;border-radius:8px}
+input:not([type=checkbox]),textarea{width:100%}
+textarea{resize:vertical;min-height:115px}
+label{display:grid;gap:7px;font-weight:550}
+input,textarea,select{font-weight:400}
+input[type=checkbox]{width:20px;height:20px;accent-color:#222}
+.narrow{max-width:740px}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.photo{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.thumb{padding:0;border:0;width:100%}
+.preview{max-width:100%;max-height:60vh;margin:auto;display:block}
+dialog{border:1px solid #d0d0d0;border-radius:16px;padding:26px;width:min(90vw,570px);color:#1c1c1e}
+dialog::backdrop{background:#12192266}
+dialog h2{margin-bottom:18px}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#202124;color:white;padding:12px 19px;border-radius:9px;max-width:92%;width:max-content;z-index:2}
+#notice:empty,[hidden]{display:none!important}
+.error{color:#a12828}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:20px;align-items:start}
+output{font-size:1.1rem;font-weight:600;overflow-wrap:anywhere}
+@media(max-width:920px){.grid:not(.list){grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:170px}}
+@media(max-width:600px){
+nav,main{width:91%}nav{height:68px;gap:12px}#crumb{padding-left:12px;font-size:1rem}.brand{font-size:1.45rem}.settings{font-size:1rem;gap:6px}
+main{padding-top:30px}h1{font-size:1.85rem}.search{padding:0 15px;gap:10px;height:55px;margin:20px 0 22px}
+.grid{gap:12px}.card{min-height:149px;padding:17px 14px;border-radius:11px}
+.card>svg:first-child{width:36px;margin-bottom:14px}.card .arrow{top:16px;right:10px;width:23px}
+.card strong{font-size:1.22rem}.card small{font-size:.91rem}
+.list .card{display:grid;grid-template-columns:32px 1fr;gap:2px 14px;padding:14px 40px 14px 16px}
+.list .card>svg:first-child{grid-row:1/3}.list .card small{grid-column:2;font-size:.95rem}
+.row{padding:16px}.row .grow{flex-basis:100%}.box{padding:16px}
+.photos{grid-template-columns:1fr!important}
+}
+@media(max-width:360px){.grid:not(.list){grid-template-columns:1fr}.settings span{display:none}.card{min-height:130px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="主导航">
+<a class="brand" href="#home" aria-label="Litus 首页">Litus</a>
+<span id="crumb">首页</span><a class="settings" href="#settings" aria-label="设置"><span>设置</span></a>
+</nav></header>
+<main id="main"></main>
+<dialog id="popup" aria-labelledby="dialogTitle"></dialog>
+<div role="status" id="notice"></div>
+<noscript>请在浏览器中启用 JavaScript，以打开功能导航。</noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+home:'<rect x="2.5" y="2.5" width="7.5" height="7.5" rx="1.4"/><rect x="14" y="2.5" width="7.5" height="7.5" rx="1.4"/><rect x="2.5" y="14" width="7.5" height="7.5" rx="1.4"/><rect x="14" y="14" width="7.5" height="7.5" rx="1.4"/>',
+settings:'<path d="M9.5 2.3 10 1h4l.8 2.9 2 .98 3-.7 2 3.5-2.1 2.2v4.2l2.1 2.2-2 3.5-3-.7-2 .98L14 23h-4l-.8-2.9-2-.98-3 .7-2-3.5 2.1-2.2V9.9L2.2 7.7l2-3.5 3 .7 2-.98z"/><circle cx="12" cy="12" r="3.8"/>',
+search:'<circle cx="10.5" cy="10.5" r="7.6"/><path d="m16 16 6 6"/>',
+arrow:'<path d="m9 5 7 7-7 7"/>',
+links:'<path d="M5 21.7V4.6A2.6 2.6 0 0 1 7.6 2h8.8A2.6 2.6 0 0 1 19 4.6v17.1L12 17z"/>',
+files:'<path d="M1.8 6a2.5 2.5 0 0 1 2.5-2.5H9l3 3h7.7A2.5 2.5 0 0 1 22.2 9v9.2a2.5 2.5 0 0 1-2.5 2.5H4.3a2.5 2.5 0 0 1-2.5-2.5z"/>',
+notes:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h5M8 8h2"/>',
+tools:'<path d="M21 5.2 17 9l-2-1-1-2 3.8-4a6.6 6.6 0 0 0-8 8L2.9 17a2.9 2.9 0 0 0 4.1 4.1l7-7a6.5 6.5 0 0 0 7-8.9z"/>',
+gallery:'<rect x="2" y="3" width="20" height="18" rx="2.5"/><circle cx="15.9" cy="8" r="1.8"/><path d="m2 17 6-6 6 6 3-3 5 5"/>',
+profile:'<circle cx="12" cy="7" r="5"/><path d="M2.6 21c0-4.5 4.3-6.8 9.4-6.8s9.4 2.3 9.4 6.8z"/>'
+};
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true" class="'+k+'Icon '+(k==='arrow'?'arrow':'')+'">'+paths[k]+'</svg>'}
+document.querySelector('.brand').insertAdjacentHTML('afterbegin',icon('home'));
+document.querySelector('.settings').insertAdjacentHTML('afterbegin',icon('settings'));
+const pages=[
+['links','网址导航','打开常用网站','收藏 书签 链接 github'],
+['files','文件管理','浏览和整理文件','文档 下载 上传'],
+['notes','笔记','记录想法和备忘','便签 日记 随笔'],
+['tools','工具箱','使用常用小工具','字数 统计 日期 天数 换算 长度'],
+['gallery','相册','查看照片和图片','相片 图库'],
+['profile','个人资料','查看个人信息','头像 名字 签名 关于我 简介']
+];
+const main=$('main'),popup=$('popup');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pref='litus:v1:';
+function load(k,defaultValue){try{return JSON.parse(localStorage.getItem(pref+k))??defaultValue}catch{return defaultValue}}
+function save(k,value){try{localStorage.setItem(pref+k,JSON.stringify(value));return true}catch{const msg='无法保存，请检查浏览器是否允许本地存储或空间是否已满。';if(popup.open&&$('warning'))$('warning').textContent=msg;else notify(msg);return false}}
+let timer,route,revision=0;
+function notify(s){clearTimeout(timer);$('notice').textContent=s;timer=setTimeout(()=>$('notice').textContent='',3500)}
+const opts=()=>load('settings',{list:false,compact:false});
+const privacy='仅保存在当前浏览器中，不会上传。清除网站数据会丢失内容，请保留重要文件的原件。';
+function button(id,title){return '<button class="primary" id="'+id+'">'+title+'</button>'}
+function head(title,action='',hint=''){main.innerHTML='<a class="back" href="#home">'+icon('arrow')+'返回首页</a><div class="heading"><h1>'+title+'</h1>'+action+'</div><p class="hint">'+hint+'</p><div id="body"></div>'}
+function empty(s){return '<p class="empty">'+s+'</p>'}
+function search(placeholder){return '<label class="search">'+icon('search')+'<input type="search" id="query" autocomplete="off" aria-label="'+placeholder+'" placeholder="'+placeholder+'"></label>'}
+function formDialog(title,fields,onSave,verb='保存'){
+ popup.innerHTML='<h2 id="dialogTitle">'+title+'</h2><form class="stack">'+fields+'<div id="warning" class="error" role="alert"></div><div class="actions"><button type="button" id="cancel">取消</button><button class="primary">'+verb+'</button></div></form>';
+ $('cancel').onclick=()=>popup.close();
+ popup.querySelector('form').onsubmit=async e=>{e.preventDefault();const btn=e.submitter;if(btn)btn.disabled=true;try{if(await onSave(new FormData(e.target)))popup.close()}catch{$('warning').textContent='操作未完成，请检查存储空间后重试。'}finally{if(btn)btn.disabled=false}};
+ popup.showModal()
+}
+function confirmRemove(name,action){formDialog('确认移除','<p>要从本浏览器移除「'+esc(name)+'」吗？移除后无法恢复。</p>',action,'确认移除')}
+function home(){
+ const o=opts();
+ main.innerHTML='<h1>功能导航</h1>'+search('搜索功能')+'<div id="cards" class="grid'+(o.list?' list':'')+(o.compact?' compact':'')+'"></div>';
+ function filter(){
+  const term=$('query').value.trim().toLowerCase();
+  const found=pages.filter(p=>p.join(' ').toLowerCase().includes(term));
+  $('cards').innerHTML=found.map(([id,title,sub])=>'<a href="#'+id+'" class="card">'+icon(id)+icon('arrow')+'<strong>'+title+'</strong><small>'+sub+'</small></a>').join('')||empty('没有匹配的功能，请换个关键词。');
+ }
+ $('query').oninput=filter;
+ $('query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('cards').querySelector('a')?.click()};
+ filter()
+}
+function settings(){
+ const o=opts();head('设置','','调整这台设备上的首页布局。');
+ $('body').innerHTML='<form id="prefs" class="box narrow stack"><label>显示方式<select id="layout"><option value="grid">卡片</option><option value="list">列表</option></select></label><label class="group"><input type="checkbox" id="desc">显示功能说明</label><div class="actions"><button class="primary">保存并返回首页</button></div></form>';
+ $('layout').value=o.list?'list':'grid';$('desc').checked=!o.compact;
+ $('prefs').onsubmit=e=>{e.preventDefault();if(save('settings',{list:$('layout').value==='list',compact:!$('desc').checked})){location.hash='home';notify('首页设置已保存')}}
+}
+function profile(){
+ const p=load('profile',{name:'',bio:''});
+ head('个人资料','','这里的昵称和简介仅自己在当前浏览器可见，访客看不到。');
+ $('body').innerHTML='<form class="box narrow stack" id="profileForm"><label>昵称<input id="name" maxlength="40" placeholder="你的昵称" value="'+esc(p.name)+'"></label><label>个人简介<textarea id="bio" maxlength="500" placeholder="写几句关于自己的话">'+esc(p.bio)+'</textarea></label><div class="actions"><button class="primary">保存资料</button></div></form>';
+ $('profileForm').onsubmit=e=>{e.preventDefault();if(save('profile',{name:$('name').value.trim(),bio:$('bio').value.trim()}))notify('资料已保存到本机')}
+}
+function records(notes){
+ const key=notes?'notes':'links';
+ const data=load(key,notes?[]:[{title:'GitHub',text:'https://github.com/'},{title:'Litus 仓库',text:'https://github.com/littoral1s/litus'},{title:'Yunamo',text:'https://yunamo.com/domains'}]);
+ head(notes?'笔记':'网址导航',button('new',notes?'新建笔记':'添加网址'),privacy);
+ $('body').innerHTML=search(notes?'搜索笔记':'搜索网址')+'<div class="stack" id="rows"></div>';
+ function edit(i){
+  const item=data[i]||{};
+  const fields='<label>'+(notes?'标题':'网站名称')+'<input name="title" required maxlength="100" value="'+esc(item.title)+'"></label>'+(notes?'<label>正文<textarea name="text" rows="7" required>'+esc(item.text)+'</textarea></label>':'<label>网址<input name="text" required placeholder="https://example.com" value="'+esc(item.text)+'"></label>');
+  formDialog((i<0?'新建':'编辑')+(notes?'笔记':'网址'),fields,fd=>{
+   const title=fd.get('title').trim();let text=fd.get('text').trim();
+   if(!title||!text){$('warning').textContent='请填写完整。';return false}
+   if(!notes){try{const url=new URL(/^[a-z][a-z\d+.\-]*:/i.test(text)?text:'https://'+text);if(!['http:','https:'].includes(url.protocol)||url.username||url.password)throw Error();text=url.href}catch{$('warning').textContent='请输入有效的 http 或 https 网页地址。';return false}}
+   const next=data.filter((_,j)=>i!==j);next.unshift({title,text});
+   if(save(key,next)){records(notes);notify('已保存到本机');return true}
+  })
+ }
+ function draw(){
+  const term=$('query').value.toLowerCase().trim();
+  $('rows').innerHTML=data.map(({title,text},i)=>{
+   if(!(title+' '+text).toLowerCase().includes(term))return '';
+   const info='<h3>'+esc(title)+'</h3><p class="muted text">'+esc(text)+'</p>';
+   return '<div class="row">'+(notes?'<div class="grow">'+info+'</div>':'<a class="grow" target="_blank" rel="noopener noreferrer" href="'+esc(text)+'">'+info+'</a>')+'<div class="group"><button data-edit="'+i+'">编辑</button><button class="danger" data-remove="'+i+'">移除</button></div></div>'
+  }).join('')||empty(term?'没有匹配的内容。':notes?'还没有笔记，点击「新建笔记」开始记录。':'点击「添加网址」收藏常用网站。')
+ }
+ $('rows').onclick=e=>{const d=e.target.dataset;if('edit' in d)edit(+d.edit);if('remove' in d)confirmRemove(data[d.remove].title,()=>{if(save(key,data.filter((_,i)=>i!==+d.remove))){records(notes);return true}})};
+ $('new').onclick=()=>edit(-1);$('query').oninput=draw;draw()
+}
+function toolsPage(){
+ head('工具箱','','在浏览器里直接计算，输入的内容不会保存。');
+ $('body').innerHTML='<div class="tools"><section class="box stack"><h2>字数统计</h2><textarea aria-label="输入文本" id="words" placeholder="输入或粘贴文字" rows="5"></textarea><output id="count"></output></section><section class="box stack"><h2>日期间隔</h2><label>开始日期<input type="date" id="start"></label><label>结束日期<input type="date" id="end"></label><output id="days"></output></section><section class="box stack"><h2>长度换算</h2><label>数值<input type="number" id="amount" value="1" step="any"></label><label>从<select id="from"></select></label><label>到<select id="to"></select></label><output id="result"></output></section></div>';
+ $('words').oninput=()=>{const s=$('words').value;$('count').textContent=Array.from(s).length+' 个字符，去掉空白后 '+Array.from(s.replace(/\s/g,'')).length+' 个'};$('words').oninput();
+ function diff(){const d=Math.abs($('end').valueAsNumber-$('start').valueAsNumber)/86400000;$('days').textContent=isFinite(d)?'相隔 '+d+' 天':'请选择两个日期'}
+ $('start').oninput=$('end').oninput=diff;diff();
+ const units=['千米','米','厘米','毫米','英寸','英尺'],ratios=[1000,1,.01,.001,.0254,.3048];
+ $('from').innerHTML=$('to').innerHTML=units.map(u=>'<option>'+u+'</option>').join('');
+ $('to').selectedIndex=1;
+ function convert(){const n=$('amount').valueAsNumber*ratios[$('from').selectedIndex]/ratios[$('to').selectedIndex];$('result').textContent=isFinite(n)?Number(n.toPrecision(12))+' '+$('to').value:'请输入有效数值'}
+ $('amount').oninput=$('from').onchange=$('to').onchange=convert;convert()
+}
+let dbPromise;
+function database(){
+ if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('litus-local-v1',1);
+  req.onupgradeneeded=()=>{for(const k of ['files','gallery'])req.result.createObjectStore(k,{autoIncrement:true,keyPath:'id'})};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+ });
+ return dbPromise
+}
+async function transact(k,mode,fn){
+ const db=await database();
+ return new Promise((resolve,reject)=>{const tx=db.transaction(k,mode);const result=fn(tx.objectStore(k));tx.oncomplete=()=>resolve(result?.result);tx.onabort=tx.onerror=()=>reject(tx.error)})
+}
+const urls=[];
+function release(){for(const url of urls)URL.revokeObjectURL(url);urls.length=0}
+async function media(photos){
+ const rev=revision,key=photos?'gallery':'files';
+ head(photos?'相册':'文件管理',button('add',photos?'添加照片':'添加文件'),privacy);
+ $('body').innerHTML='<input type="file" multiple hidden id="pick" '+(photos?'accept="image/png,image/jpeg,image/webp,image/gif"':'')+'><div id="items" class="'+(photos?'grid photos':'stack')+'">正在读取…</div>';
+ const input=$('pick'),items=$('items');
+ $('add').onclick=()=>input.click();
+ input.onchange=async()=>{
+  const files=Array.from(input.files);if(!files.length)return;
+  input.value='';
+  if(photos&&files.some(f=>!/^image\/(png|jpeg|webp|gif)$/.test(f.type)))return notify('请选择 JPG、PNG、WebP 或 GIF 图片。');
+  $('add').disabled=true;
+  try{await transact(key,'readwrite',store=>{for(const file of files)store.add({file})});if(rev===revision)render();notify('已保存到本机')}
+  catch{notify('未能添加，请检查浏览器存储权限与剩余空间。');if(rev===revision)$('add').disabled=false}
+ };
+ try{
+  const entries=await transact(key,'readonly',s=>s.getAll());if(rev!==revision)return;
+  entries.reverse();
+  items.innerHTML=entries.map(({file,id})=>{
+   const url=URL.createObjectURL(file);urls.push(url);const name=esc(file.name);
+   const info='<div class="grow"><h3>'+name+'</h3><p class="muted">'+(file.size<1024?file.size+' B':file.size<1048576?(file.size/1024).toFixed(1)+' KB':(file.size/1048576).toFixed(1)+' MB')+'</p></div>';
+   const controls='<div class="group"><a class="btn" download="'+name+'" href="'+url+'">下载</a><button class="danger" data-del="'+id+'">移除</button></div>';
+   return photos?'<div class="box stack"><button class="thumb" data-img="'+id+'"><img class="photo" alt="'+name+'" loading="lazy" src="'+url+'"></button>'+info+controls+'</div>':'<div class="row">'+info+controls+'</div>'
+  }).join('')||empty(photos?'点击「添加照片」，把喜欢的照片放进本地相册。':'点击「添加文件」，将文件副本保存在本浏览器。');
+  items.onclick=e=>{
+   const thumb=e.target.closest('[data-img]');
+   if(thumb){const img=thumb.querySelector('img');popup.innerHTML='<h2 id="dialogTitle">'+esc(img.alt)+'</h2><img class="preview" alt="" src="'+img.src+'"><div class="actions"><button id="dismiss">关闭</button></div>';$('dismiss').onclick=()=>popup.close();popup.showModal()}
+   const id=Number(e.target.dataset.del);if(id)confirmRemove(entries.find(x=>x.id===id).file.name,async()=>{await transact(key,'readwrite',s=>s.delete(id));if(rev===revision)render();return true})
+  }
+ }catch{if(rev===revision)items.innerHTML=empty('浏览器未允许本地存储，请在普通窗口中打开此页。')}
+}
+function render(){
+ revision++;release();if(popup.open)popup.close();
+ const page=pages.find(p=>p[0]===location.hash.slice(1));
+ route=page?.[0]||(location.hash==='#settings'?'settings':'home');
+ $('crumb').textContent=page?.[1]||(route==='settings'?'设置':'首页');document.title='Litus · '+$('crumb').textContent;
+ ({home,settings,profile,links:()=>records(false),notes:()=>records(true),tools:toolsPage,files:()=>media(false),gallery:()=>media(true)})[route]();
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
